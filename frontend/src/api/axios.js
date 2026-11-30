@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const api = axios.create({ baseURL: "http://localhost:5000/api" });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || "/api"
+});
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
@@ -14,7 +16,6 @@ api.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       const isLoginRequest = error.config?.url?.includes("/auth/login");
       if (!isLoginRequest) {
-        // Clear expired or invalidated credentials
         localStorage.removeItem("token");
         localStorage.removeItem("user");
         localStorage.removeItem("role");

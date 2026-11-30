@@ -569,7 +569,7 @@ export default function ProfileManager() {
                       <div style={{ fontWeight: "600", color: "var(--text-main)" }}>🎓 {c.title}</div>
                       <div style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Issuer: {c.issuer || "Independent Organization"}</div>
                       {c.fileUrl && (
-                        <a href={`http://localhost:5000${c.fileUrl}`} target="_blank" rel="noreferrer" style={{ fontSize: "0.8rem", color: "var(--accent-secondary)" }}>
+                        <a href={c.fileUrl} target="_blank" rel="noreferrer" style={{ fontSize: "0.8rem", color: "var(--accent-secondary)" }}>
                           📄 View Document Proof
                         </a>
                       )}

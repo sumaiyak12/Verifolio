@@ -15,10 +15,16 @@ import advancedRoutes from "./routes/advancedRoutes.js";
 
 dotenv.config();
 
-// Ensure uploads folder exists
-const uploadsDir = path.resolve(process.cwd(), "uploads");
+// Ensure uploads folder exists (handles /tmp in serverless environments)
+const isVercel = Boolean(process.env.VERCEL);
+const uploadsDir = isVercel
+  ? "/tmp/uploads"
+  : path.resolve(process.cwd(), "uploads");
+
 if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+  try {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  } catch {}
 }
 
 connectDB();
@@ -36,6 +42,7 @@ app.use("/api/interview", interviewRoutes);
 app.use("/api/certificates", certificateRoutes);
 app.use("/api/advanced", advancedRoutes);
 
+app.get("/api", (req, res) => res.json({ message: "Verifolio API is running" }));
 app.get("/", (req, res) => res.send("SkillProof / Verifolio API running"));
 
 // Global error handler for JSON responses (Multer + general)
@@ -44,5 +51,9 @@ app.use((err, req, res, next) => {
   res.status(err.status || 400).json({ message: err.message || "An unexpected error occurred" });
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+export default app;

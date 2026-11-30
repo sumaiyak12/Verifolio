@@ -86,7 +86,7 @@ export default function Portfolio() {
           <div>
             🔒 <strong>Blockchain Hash Verification:</strong>{" "}
             <a
-              href="http://localhost:5000/api/advanced/verify-credential?hash=0x8f9c7a4b2e1d603a89e4f5c2b1a098d7"
+              href="/api/advanced/verify-credential?hash=0x8f9c7a4b2e1d603a89e4f5c2b1a098d7"
               target="_blank"
               rel="noreferrer"
               style={{ color: "var(--accent-secondary)", fontFamily: "var(--font-mono)", textDecoration: "underline" }}
@@ -210,7 +210,7 @@ export default function Portfolio() {
                     <div style={{ fontWeight: "600", color: "var(--text-main)" }}>🎓 {c.title}</div>
                     <div style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Issuer: {c.issuer || "Independent Organization"}</div>
                     {c.fileUrl && (
-                      <a href={`http://localhost:5000${c.fileUrl}`} target="_blank" rel="noreferrer" style={{ fontSize: "0.8rem", color: "var(--accent-secondary)", display: "inline-block", marginTop: "4px" }}>
+                      <a href={c.fileUrl} target="_blank" rel="noreferrer" style={{ fontSize: "0.8rem", color: "var(--accent-secondary)", display: "inline-block", marginTop: "4px" }}>
                         📄 View Document Proof ↗
                       </a>
                     )}
